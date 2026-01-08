@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Todo App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <!-- Main container -->
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 flex-shrink-0 bg-white border-r border-gray-200 flex-col md:flex hidden">
+            <div class="h-16 flex items-center justify-center border-b border-gray-200 flex-shrink-0">
+                 <svg class="h-8 w-auto text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="ml-3 text-xl font-bold text-gray-800">TodoApp</span>
+            </div>
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <a href="#" id="tasks-tab" class="flex items-center px-4 py-2.5 rounded-lg font-semibold">
+                    <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h7.5M8.25 12h7.5m-7.5 5.25h7.5M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+                    Tasks
+                </a>
+                <a href="#" id="calendar-tab" class="flex items-center px-4 py-2.5 rounded-lg font-semibold">
+                     <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0h18M12 15.75h.008v.008H12v-.008z" /></svg>
+                    Calendar
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-y-auto">
+            <!-- Top Bar -->
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-6 flex-shrink-0">
+                <div class="flex items-center">
+                     <button id="menu-button" class="md:hidden mr-4 text-gray-500">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <span id="nav-name" class="font-semibold text-lg text-gray-800">John Doe</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="logout-btn" class="flex items-center text-sm font-medium text-gray-600 hover:text-indigo-600">
+                        <svg class="h-5 w-5 mr-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" /></svg>
+                        Logout
+                    </button>
+                </div>
+            </header>
+            
+            <main class="flex-1 p-4 md:p-8 overflow-y-auto">
+                <!-- Tasks Content -->
+                <div id="tasks-content">
+                    <div class="flex items-center justify-between mb-6">
+                         <h1 class="text-3xl font-bold text-gray-900">My Tasks</h1>
+                         <button id="show-add-task-form-btn" class="flex items-center justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <svg class="h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+                            </svg>
+                            Add Task
+                        </button>
+                    </div>
+
+                    <!-- Add Task Form -->
+                    <div id="add-task-form-container" class="hidden mb-6 bg-white p-4 rounded-lg shadow-md">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="new-task-title" class="block text-sm font-medium text-gray-700">Task Title</label>
+                                <input type="text" id="new-task-title" placeholder="What do you need to do?" class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="new-task-desc" class="block text-sm font-medium text-gray-700">Description (Optional)</label>
+                                <textarea id="new-task-desc" rows="2" placeholder="Add more details..." class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"></textarea>
+                            </div>
+                            <div class="flex justify-end space-x-3">
+                                <button id="cancel-add-task-btn" class="py-2 px-4 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300">Cancel</button>
+                                <button id="save-task-btn" class="py-2 px-4 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Save Task</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <ul id="task-list" class="space-y-4">
+                        <!-- Tasks will be dynamically inserted here -->
+                    </ul>
+                </div>
+
+                <!-- Calendar Content (Placeholder) -->
+                <div id="calendar-content" class="hidden">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-6">Calendar</h1>
+                    <div class="bg-white shadow-md rounded-lg p-6">
+                        <p class="text-center text-gray-500">Calendar view coming soon.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="dist/scriptdash.js"></script>
+</body>
+</html>
