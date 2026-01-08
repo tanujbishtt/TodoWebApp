@@ -81,7 +81,3 @@ This uses `webpack-dev-server`; adjust `webpack.config.js` if you change entry p
 - Add filters (completed/active) and search.
 - Support file attachments or reminders via Cloud Functions.
 - Swap Tailwind CDN for a compiled Tailwind build for production optimization.
-
-## License
-ISC
-
