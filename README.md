@@ -12,6 +12,14 @@ An authenticated, single-page todo dashboard with light theme, Firebase Auth for
 - Collapsible task details: description, created time, last updated time.
 - Light theme only; responsive layout with Tailwind utility classes.
 
+## 📸 Screenshots
+
+<p align="center">
+  <img src="demo/authentication.png" width="45%" />
+  <img src="demo/dashboard.png" width="45%" />
+</p>
+
+
 ## Tech Stack
 - Frontend: Vanilla JS, Tailwind (CDN), webpack bundling.
 - Backend: Firebase Auth + Firestore.
